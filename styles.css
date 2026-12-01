@@ -89,3 +89,16 @@ button.danger,.actions button:last-child,#detail-content .danger{border-color:#d
 
 /* Beta: safe-area and feedback */
 #recovery-request-dialog{width:min(550px,calc(100% - 24px));} #recovery-request-status:not(:empty),#cloud-update-status:not(:empty){padding:10px;border-inline-start:3px solid var(--r-accent,#ffb600);overflow-wrap:anywhere;} #recovery-request-dialog input{font-size:16px;} #recovery-request-dialog button:disabled,#cloud-update:disabled{opacity:.65;} @media(max-width:600px){.auth-container{padding-top:max(16px,env(safe-area-inset-top));padding-bottom:max(16px,env(safe-area-inset-bottom));} button,input,select,textarea{-webkit-tap-highlight-color:transparent;}}
+/* v1.0 RC1: responsive controls and image results */
+#editor,#scanner{max-width:calc(100% - 20px);overflow-x:hidden;}
+#editor form,#editor .premium-stage,#editor .fields,#editor label,#editor .fields>*{min-width:0;max-width:100%;}
+#editor input:not([type=checkbox]):not([type=range]),#editor select,#editor textarea,#scanner input:not([type=checkbox]),#scanner select,#scanner textarea{box-sizing:border-box;min-width:0;max-width:100%;width:100%;}
+#editor input[type=date]{display:block;min-inline-size:0;-webkit-min-logical-width:0;}
+#editor input[type=date]::-webkit-date-and-time-value{min-width:0;text-align:left;}
+.reference-card .ref-thumb{float:none;display:block;width:100%;height:auto;max-height:180px;object-fit:contain;background:var(--r-bg);margin:0 0 8px;}
+.dg-raw-ocr{margin:8px 0;border:1px solid var(--r-border);border-radius:10px;padding:10px;}
+.dg-raw-ocr summary{cursor:pointer;color:var(--r-accent);font-weight:700;overflow-wrap:anywhere;}
+.cards:not([data-view=list]):not([data-view=shelf]) .vehicle{display:flex;flex-direction:column;}
+.cards:not([data-view=list]):not([data-view=shelf]) .vehicle-body{flex:1;display:flex;flex-direction:column;}
+.cards:not([data-view=list]):not([data-view=shelf]) .vehicle-body .detail-button{margin-top:auto;}
+@media(max-width:520px){#editor .fields{grid-template-columns:minmax(0,1fr) minmax(0,1fr);}#editor .fields>label:has(input[type=date]){grid-column:1/-1;}#editor .premium-steps{gap:4px;}#editor .premium-step{font-size:11px;padding:9px 3px;white-space:normal;}#editor .premium-stage{gap:8px;}#editor .premium-stage-nav{gap:6px;}#editor .premium-stage-nav button{white-space:normal;min-width:0;}#scanner .scan-modes button{font-size:13px;white-space:normal;}#scanner .reference-card{padding:10px;}#scanner #scan-status,#editor #smart-status{overflow-wrap:anywhere;}}
