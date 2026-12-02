@@ -1,7 +1,7 @@
 /* Only public offline viewer files. Never cache auth, API, configuration, HTML app or photos. */
 const scope=new URL(self.registration.scope);
 const PREFIX='diecast-offline:'+scope.pathname+':';
-const CACHE=PREFIX+'v100rc74p21';
+const CACHE=PREFIX+'v100rc80c1';
 const ASSETS=['offline.html','offline-crypto.js','offline-view.js','offline-premium.css','assets/logo.svg','assets/icon-192.png','assets/icon-512.png'];
 const urls=new Set(ASSETS.map(p=>new URL(p,scope).href));
 self.addEventListener('install',e=>e.waitUntil((async()=>{

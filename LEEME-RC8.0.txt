@@ -1,0 +1,13 @@
+DIECAST GARAGE — RC8.0 CANDIDATE 1 (no es la versión estable)
+
+Instalación local: respalda el proyecto. Copia el CONTENIDO de web/ en la carpeta del proyecto (donde está index.html); conserva config.js original, con URL y clave publicable únicamente. No borres archivos adicionales. No publiques aún.
+
+Servicio Windows: detén el anterior con Ctrl+C. Extrae pc/ en una carpeta independiente y ejecuta desde PowerShell normal: py .\dg74-worker.py "C:\Ruta\diecast-garage\config.js". Sustituye la ruta por la real. Introduce las credenciales de administrador localmente. No subas pc/ a GitHub. No se requiere nueva migración SQL. Ollama y Qwen no cambian.
+
+Cambios: recuperación de marcas explícitas en nombres de modelos, ampliación de coincidencias de modelos sin fusionar registros, versión consolidada, diagnóstico de renovación de sesión rechazada (HTTP 400/401/403) que detiene el servicio y solicita reinicio manual. No promete recuperar automáticamente sesiones revocadas ni corrige por sí solo fallos del proveedor.
+
+Pruebas locales: 1) abrir Live Server y Ctrl+F5; 2) aplicar resultado remoto Nissan y comprobar marca y modelo; 3) intentar guardar un vehículo ya registrado y comprobar advertencia (cancelar); 4) revisar estadísticas y deseos; 5) probar cuenta secundaria y comprobar que no ve resultados ajenos; 6) comprobar catálogo y fotos; 7) verificar disponibilidad del servicio después de una sesión prolongada; 8) una vez publicada y validada, probar desde otra red y probar instalación iPhone.
+
+Pruebas realizadas en preparación: sintaxis JS y Python; referencias locales HTML; 6 casos de marca/color y 4 casos simulados de errores de renovación. No se ejecutó la aplicación completa en navegador ni se probó Supabase/Ollama real. Las comprobaciones previas no sustituyen una auditoría de seguridad. No incluye config.js, SQL, contraseñas, fotos privadas, ni respaldos.
+
+Publicación: solo el contenido de web/, después de pruebas. Conservar config.js existente. La licencia y fuente del catálogo se incluyen.

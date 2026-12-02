@@ -30,7 +30,7 @@ function dgConfirm(message,{title='Confirmar acción',accept='Continuar',danger=
   const settings=el('details',null,'advanced-filters dg73-settings');settings.append(el('summary','Configuración de IA'));qwen.querySelector('p').after(settings);settings.append($('rc65-model').closest('label'),$('rc6-resolution').closest('label'));
  }else{const notice=el('p','Qwen no está disponible desde esta dirección. Para usarlo, abre la aplicación en la PC mediante http://127.0.0.1:5500.','dg73-notice');analysis.append(notice);}
  const manual=button('Escribir datos manualmente',()=>steps[2].click(),'full');manual.id='dg73-manual';analysis.append(manual,fallback);
- const oldOpen=openEditor;openEditor=function(...args){oldOpen(...args);if(!editor.open)return;fallback.open=!local;photoSettings.open=false;auto.checked=false;const cfg=qwen?.querySelector('.dg73-settings');if(cfg)cfg.open=false;};
+ const oldOpen=openEditor;openEditor=function(...args){oldOpen(...args);if(!editor.open)return;fallback.open=false;photoSettings.open=false;auto.checked=false;const cfg=qwen?.querySelector('.dg73-settings');if(cfg)cfg.open=false;};
  // Surface errors and ongoing OCR if the user explicitly enables it.
  new MutationObserver(()=>{if(!editor.open)return;if(!$('smart-loading').hidden||$('smart-status').textContent)fallback.open=true;}).observe($('smart-status'),{childList:true,subtree:true,characterData:true});
  $('editor-title').setAttribute('tabindex','-1');$('close').setAttribute('aria-label','Cerrar registro');
