@@ -373,7 +373,7 @@ function cacheKey(model,res){return model+'|'+res;}
 function refreshControls(){run.textContent='Analizar con Qwen '+(modelSelect.value.includes(':2b')?'2B':'4B')+' (local)';reuse.hidden=!local||!!request||!memoryCache.has(cacheKey(modelSelect.value,resolution.value));}
 modelSelect.onchange=resolution.onchange=refreshControls;
 
-panel.append(el('h3','RC7 Preview · IA avanzada experimental'),el('p','Opcional. Puede tardar varios minutos. El modelo permanece en RAM hasta 2 minutos después del análisis. Envía únicamente la foto elegida a Ollama de esta PC; no envía credenciales ni consulta servicios externos. No confirma una edición. La resolución pequeña puede perder detalles. La clasificación de Qwen no es definitiva.','plus-note'),modelLabel,resLabel,run,reuse,cancel,status,result);anchor.after(panel);
+panel.append(el('h3','RC7.2 Preview · IA avanzada experimental'),el('p','Opcional. Puede tardar varios minutos. El modelo permanece en RAM hasta 2 minutos después del análisis. Envía únicamente la foto elegida a Ollama de esta PC; no envía credenciales ni consulta servicios externos. No confirma una edición. La resolución pequeña puede perder detalles. La clasificación de Qwen no es definitiva.','plus-note'),modelLabel,resLabel,run,reuse,cancel,status,result);anchor.after(panel);
 let request=null, snapshot=null;
 function valid(s){return !!s&&editor.open&&collectionReady&&epoch===s.epoch&&editorFile===s.file&&smartJob===s.job&&$('smart-mode').value===s.mode;}
 function invalidate(){if(request){request.abort();request=null;}snapshot=null;memoryCache.clear();result.replaceChildren();cancel.hidden=true;run.disabled=!local;resolution.disabled=false;modelSelect.disabled=false;refreshControls();status.textContent=local?'Selecciona una foto y ejecuta el análisis habitual o el avanzado.':'IA avanzada disponible solo en la PC local.';}
@@ -511,7 +511,7 @@ function draw68(text,s){
  const rows=query?fastCandidates68(identity,catalogSearch(query)):[];
  for(const box of [fastBox,reviewBox]){
   if(!rows.length&&box===reviewBox)continue;
-  box.hidden=false;box.append(el('h3','RC7 Preview · Escáner rápido + catálogo'));
+  box.hidden=false;box.append(el('h3','RC7.2 Preview · Escáner rápido + catálogo'));
   if(!rows.length){box.append(el('p',identity.brand&&identity.model?'Modelo sugerido; no se encontraron fichas compatibles. Puedes revisar los campos sin usar Qwen.':'No se obtuvo una identificación básica suficiente. Prueba otra foto, escribe el modelo o utiliza la IA avanzada si está disponible.','plus-note'));continue;}
   box.append(el('p','Candidatos del catálogo a partir del escáner habitual. No se ejecutó Qwen para esta búsqueda. El modelo sugerido no confirma la edición, el color ni el fabricante de la miniatura.','plus-note'));
   for(const r of rows){const card=el('div',null,'reference-panel');card.append(el('h4',fullName(r)),el('p',[r.series,r.color,r.release_year,r.collection_number,r.product_code].filter(Boolean).join(' · ')));

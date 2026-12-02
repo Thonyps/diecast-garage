@@ -1,0 +1,7 @@
+Fuente: collectdb / topvault https://github.com/topvault/collectdb
+Hoja: https://docs.google.com/spreadsheets/d/10KLSyVGs3cvzCM2eWyXVqChl1p0PzzHWdXjO95HiAqc/edit
+Aviso original: Auto-generated from the collectdb project: https://github.com/topvault/collectdb. Please submit contributions and report problems as GitHub issues or pull requests.
+Base derivada catalog-expanded.json: Open Data Commons Open Database License 1.0 (ODbL).
+https://opendatacommons.org/licenses/odbl/1-0/
+Licencia de origen: https://github.com/topvault/collectdb/blob/main/LICENSE
+Transformación: exportación CSV proporcionada por el usuario, selección de nueve campos, año extraído de fecha de lanzamiento, serialización JSON; 31,138 registros. Sin fotografías ni descripciones. Derechos de contenidos individuales y marcas no necesariamente cubiertos por ODbL.
